@@ -1443,7 +1443,7 @@ static void csiphy_gen1_config_lanes(struct csiphy_device *csiphy,
  * csiphy_cphy_data_rate_config - Apply data-rate specific C-PHY overrides
  *
  * Applied on top of the base lane_regs. Selects the first table entry whose
- * bandwidth >= the data rate derived from @link_freq (highest entry if none
+ * bandwidth >= the symbol rate, which is twice @link_freq (highest entry if none
  * qualifies, default entry if @link_freq is unknown) and writes its overrides.
  */
 static void csiphy_cphy_data_rate_config(struct csiphy_device *csiphy,
@@ -1464,8 +1464,8 @@ static void csiphy_cphy_data_rate_config(struct csiphy_device *csiphy,
 		idx = CSIPHY_CPHY_DATA_RATE_DEFAULT_IDX;
 	} else {
 		/* First entry that satisfies the rate, else the highest. */
-		for (idx = 0; idx < num_settings; idx++) {
-			if (settings[idx].bandwidth >= link_freq)
+		for (idx = 0; idx < num_settings - 1; idx++) {
+			if (settings[idx].bandwidth >= 2 * link_freq)
 				break;
 		}
 	}
