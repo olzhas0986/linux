@@ -29,4 +29,18 @@ config MHI_BUS_PCI_GENERIC
 	  This driver provides MHI PCI controller driver for devices such as
 	  Qualcomm SDX55 based PCIe modems.
 
+config MHI_BUS_SATELLITE
+	tristate "MHI satellite for the ADSP"
+	depends on MHI_BUS
+	depends on PCI
+	depends on RPMSG
+	help
+	  Lets the ADSP drive its own channels of a PCIe modem, such as an
+	  SDX55 next to SM8250. Over a GLINK channel the ADSP asks the host
+	  to map its memory for the modem, to point channel and event ring
+	  contexts at its own and to start or reset its channels. Voice
+	  calls of such a modem need it.
+
+	  If unsure, say N.
+
 source "drivers/bus/mhi/host/clients/Kconfig"
